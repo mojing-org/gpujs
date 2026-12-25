@@ -281,15 +281,15 @@ test('gpujs website highlights Powered by Mojing (Rust) and cross-links to mojin
   );
   assert.equal(i18nFromMojing.getLocale(), 'zh');
 
-  // Author attribution (dofollow SEO equity: target="_blank" without noreferrer) & 4 animated showcase videos
+  // Author attribution (preserve referrer & SEO equity: target="_blank" without noopener or noreferrer) & 4 animated showcase videos
   assert.match(
     indexHtml,
-    /<a[^>]+href="https:\/\/liyang\.me"[^>]+target="_blank"[^>]+rel="noopener"[^>]*>Leon Li<\/a>/,
-    'gpujs website must credit Leon Li with target="_blank" rel="noopener" (no noreferrer)',
+    /<a[^>]+href="https:\/\/liyang\.me"[^>]+target="_blank"[^>]*>Leon Li<\/a>/,
+    'gpujs website must credit Leon Li with target="_blank"',
   );
   assert.ok(
-    !indexHtml.includes('href="https://liyang.me" target="_blank" rel="noreferrer"'),
-    'Leon Li link must not use rel="noreferrer"',
+    !/<a[^>]+href="https:\/\/liyang\.me"[^>]+rel="[^"]*(?:noopener|noreferrer)[^"]*"[^>]*>/i.test(indexHtml),
+    'Leon Li link must not include noopener or noreferrer',
   );
   for (const stem of ['hero-pbr', 'hero-wave', 'hero-picking', 'hero-wgsl']) {
     assert.ok(
